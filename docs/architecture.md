@@ -6,8 +6,6 @@
 
 <!-- @intent START -->
 환율 수신·환산·영속화를 분리합니다. API 클라이언트는 전송 오류와 응답 상태만 분류하고, 계산기는 양수 유효 환율로 교차환산합니다. UpdateService가 실행 잠금·호출 예산·이력·알림을 조율하여 실패 시 기존 환율이 유지되게 합니다.
-
-고시일(`search_date`)과 갱신 시각 판정·다음 실행 표기(`next_run_at_kst`)는 한국수출입은행의 업무 기준이라 `Asia/Seoul` 로 고정합니다 — 사이트·보는 사람 시간대를 따르지 않는 의도된 예외이며, 화면용 다음 실행 시각(`next_run_at`)만 스케줄 시간대로 바꿔 냅니다.
 <!-- @intent END -->
 
 ## 계층 지도
@@ -35,6 +33,7 @@ Controller와 Command는 같은 실행 서비스를 사용합니다. 서비스�
 | `src/Enums/` | 상태·타입·분류 | 문자열 리터럴 대신 Enum 을 SSoT 로 둔다 |
 | `src/routes/` | 라우트 | 모든 라우트에 `name()` 필수 |
 | `database/migrations/` | 마이그레이션 | 한국어 comment + `down()` 필수, 기설치본은 업그레이드 스텝으로 백필 |
+| `upgrades/` | 업그레이드 스텝 | DB·설정 구조 변경 시 작성 (모듈/플러그인 전용) |
 | `resources/layouts/` | 레이아웃 소스 `.g7.html` (짝 `.json` 은 굽기 산출. 컴포넌트 종류는 `data-type`, 컴파일은 템플릿과 무관) | `php artisan plugin:update sirsoft-koreaexim --force` (빌드 불필요) |
 | `resources/js/` | 프론트 엔트리·핸들러 | `php artisan plugin:build` → `php artisan plugin:update sirsoft-koreaexim --force` |
 | `editor-spec.json` | 레이아웃 편집기 스펙 | `php artisan plugin:update sirsoft-koreaexim --force` |
