@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Upgrades\Data\Ext\Plugins\SirsoftKoreaexim\V1_0_2\Migrations;
+namespace App\Upgrades\Data\Ext\Plugins\SirsoftKoreaexim\V1_1_0\Migrations;
 
 use App\Extension\Helpers\FilePermissionHelper;
 use App\Extension\Upgrade\DataMigration;
@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Schema;
  * 배경:
  *
  * 1.0.0 은 갱신 시각을 플러그인 설정(`update_time`, 한국시간 HH:mm, 기본 11:30)으로 받아 스케줄 등록 때 cron 으로
- * 바꿨습니다. 1.0.2 부터는 코어 스케줄 관리의 `update-rates` 행(cron `30 11 * * *`, 시간대 Asia/Seoul)이
+ * 바꿨습니다. 1.1.0 부터는 코어 스케줄 관리의 `update-rates` 행(cron `30 11 * * *`, 시간대 Asia/Seoul)이
  * 시각의 원천이고 설정 칸은 없습니다.
  *
  *  - 저장값이 기본값(11:30)이거나 키가 없으면 행은 그대로 둔다 (선언 기본과 같다)
@@ -36,7 +36,7 @@ use Illuminate\Support\Facades\Schema;
  *
  * V-1 안전 격리 (docs/extension/upgrade-step-guide.md §13):
  *   - 파일 시스템 + DB/Schema 파사드 + 코어 경로 해석기 + FilePermissionHelper 만 사용
- *   - Service / Manager / Repository 컨테이너 해석 없음, 스케줄 모델도 쓰지 않는다 (표식 형식은 1.0.2 시점 값으로 동결)
+ *   - Service / Manager / Repository 컨테이너 해석 없음, 스케줄 모델도 쓰지 않는다 (표식 형식은 1.1.0 시점 값으로 동결)
  */
 final class MoveUpdateTimeToSchedule implements DataMigration
 {
@@ -46,7 +46,7 @@ final class MoveUpdateTimeToSchedule implements DataMigration
     /** 1.0.0 기본 갱신 시각 (한국시간, 1.0.0 시점 값 동결) */
     private const LEGACY_DEFAULT = '11:30';
 
-    /** 1.0.2 정기 갱신 스케줄 이름 (plugin.php 선언과 같은 값, 동결) */
+    /** 1.1.0 정기 갱신 스케줄 이름 (plugin.php 선언과 같은 값, 동결) */
     private const SCHEDULE_NAME = 'update-rates';
 
     /** 플러그인 식별자 */
